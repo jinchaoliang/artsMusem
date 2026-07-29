@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1100" role="img" aria-labelledby="title desc">
+  <title id="title">线上艺术博物馆主视觉</title>
+  <desc id="desc">深色展厅中排列着多幅发光艺术作品。</desc>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b2520"/>
+      <stop offset="0.52" stop-color="#171817"/>
+      <stop offset="1" stop-color="#27352f"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#30271f"/>
+      <stop offset="1" stop-color="#0f1110"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1800" height="1100" fill="url(#wall)"/>
+  <polygon points="0,760 1800,690 1800,1100 0,1100" fill="url(#floor)"/>
+  <polygon points="310,210 840,170 840,650 310,690" fill="#0d1010" opacity=".82"/>
+  <polygon points="960,190 1340,240 1340,620 960,650" fill="#11100e" opacity=".86"/>
+  <polygon points="1450,300 1680,330 1680,570 1450,585" fill="#151414" opacity=".9"/>
+  <polygon points="360,260 790,230 790,600 360,635" fill="#d59b5a"/>
+  <polygon points="410,310 615,278 760,392 705,554 470,586 390,438" fill="#2d7468"/>
+  <path d="M410 515 C515 430 601 555 737 457 L737 600 L410 625 Z" fill="#1c3146" opacity=".85"/>
+  <polygon points="1000,250 1300,288 1300,575 1000,605" fill="#f2dec2"/>
+  <rect x="1040" y="292" width="220" height="86" fill="#913c2b"/>
+  <rect x="1064" y="404" width="188" height="120" fill="#315c87"/>
+  <circle cx="1210" cy="462" r="43" fill="#d7aa59"/>
+  <polygon points="1480,340 1650,360 1650,542 1480,555" fill="#bcb8a7"/>
+  <path d="M1500 505 C1537 430 1570 472 1600 414 C1613 388 1627 376 1640 368 L1640 535 Z" fill="#7b3b32"/>
+  <ellipse cx="590" cy="760" rx="460" ry="58" fill="#f0b76d" opacity=".2" filter="url(#soft)"/>
+  <ellipse cx="1160" cy="720" rx="330" ry="45" fill="#4c8f8a" opacity=".2" filter="url(#soft)"/>
+  <path d="M0 870 C356 790 671 855 980 800 C1320 740 1510 760 1800 700 L1800 1100 L0 1100 Z" fill="#0b0d0c" opacity=".32"/>
+</svg>

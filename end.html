@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="两宋与中世纪数字博物馆参观结束页。" />
+  <title>结束参观 | 宋 · 中世纪数字博物馆</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="end-page">
+  <header class="site-header site-header--overlay" data-site-header></header>
+  <main class="end-scene" data-media-frame>
+    <img data-resilient-image data-primary="./assets/song-medieval/thousand-li.jpg" data-fallback="./assets/song-medieval/qingming.jpg" alt="王希孟《千里江山图》局部" />
+    <div class="end-shade"></div>
+    <section class="end-copy reveal">
+      <p class="eyebrow">END OF VISIT</p>
+      <h1>一条时间线，<br />不止一种历史。</h1>
+      <p>感谢参观。你刚刚穿过了三百余年的图像、器物、建筑与生活。历史并不遥远，它仍保存在材料、尺度和人的动作里。</p>
+      <div><a class="button button--light" href="./halls.html">再次浏览展厅</a><a class="button button--ghost" href="./index.html">返回首页</a></div>
+    </section>
+  </main>
+  <script type="module">
+    import { mountChrome } from "./scripts/common.js";
+    import { hydrateResilientImages, observeReveals } from "./scripts/media.js";
+    mountChrome("end"); hydrateResilientImages(); observeReveals();
+  </script>
+</body>
+</html>

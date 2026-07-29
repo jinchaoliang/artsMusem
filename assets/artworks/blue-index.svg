@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" role="img" aria-labelledby="title desc">
+  <title id="title">蓝色索引</title>
+  <desc id="desc">纸本档案风格的蓝色几何索引。</desc>
+  <rect width="900" height="1125" fill="#e8e2d7"/>
+  <rect x="92" y="86" width="716" height="954" fill="#faf4e9" stroke="#c6bbac" stroke-width="4"/>
+  <g stroke="#ced8dd" stroke-width="2">
+    <path d="M160 144 V978"/>
+    <path d="M250 144 V978"/>
+    <path d="M340 144 V978"/>
+    <path d="M430 144 V978"/>
+    <path d="M520 144 V978"/>
+    <path d="M610 144 V978"/>
+    <path d="M700 144 V978"/>
+    <path d="M126 238 H774"/>
+    <path d="M126 332 H774"/>
+    <path d="M126 426 H774"/>
+    <path d="M126 520 H774"/>
+    <path d="M126 614 H774"/>
+    <path d="M126 708 H774"/>
+    <path d="M126 802 H774"/>
+    <path d="M126 896 H774"/>
+  </g>
+  <rect x="162" y="204" width="342" height="188" fill="#315f8c"/>
+  <rect x="548" y="238" width="146" height="146" fill="#d79a47"/>
+  <path d="M198 516 L472 464 L698 622 L602 810 L268 832 Z" fill="#1e7468" opacity=".88"/>
+  <path d="M220 900 C316 854 432 936 526 884 C604 840 686 866 742 830" fill="none" stroke="#a34232" stroke-width="20"/>
+  <rect x="162" y="144" width="128" height="28" fill="#1c2230"/>
+</svg>

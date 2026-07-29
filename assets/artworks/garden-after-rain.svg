@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" role="img" aria-labelledby="title desc">
+  <title id="title">雨后庭院</title>
+  <desc id="desc">雨后庭院的抽象风景。</desc>
+  <rect width="900" height="1125" fill="#d8d6c6"/>
+  <rect x="92" y="82" width="716" height="960" fill="#eff0da"/>
+  <path d="M92 438 C218 318 340 410 466 310 C602 202 716 248 808 180 V82 H92 Z" fill="#6f8d6a"/>
+  <path d="M92 514 C234 428 336 532 468 448 C590 370 700 424 808 352 V672 C640 742 556 650 424 710 C288 772 196 730 92 790 Z" fill="#2f695e"/>
+  <path d="M92 792 C230 706 328 820 462 742 C604 660 706 698 808 630 V1042 H92 Z" fill="#304a63"/>
+  <path d="M164 670 C262 620 356 684 454 638 C536 598 626 618 724 566" fill="none" stroke="#e2b158" stroke-width="28" opacity=".76"/>
+  <path d="M230 300 C260 230 332 208 398 250 C360 276 336 336 342 404 C300 380 256 356 230 300 Z" fill="#b34835"/>
+  <g stroke="#eef1de" stroke-width="10" opacity=".42">
+    <path d="M170 122 L118 1018"/>
+    <path d="M356 92 L274 1042"/>
+    <path d="M548 100 L468 1040"/>
+    <path d="M732 118 L650 1042"/>
+  </g>
+</svg>

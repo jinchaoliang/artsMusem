@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" role="img" aria-labelledby="title desc">
+  <title id="title">琥珀室</title>
+  <desc id="desc">暖色装置展厅和几何光束。</desc>
+  <rect width="900" height="1125" fill="#2b211d"/>
+  <polygon points="128,124 774,78 786,880 118,980" fill="#efe0c5"/>
+  <polygon points="184,202 410,174 412,822 180,860" fill="#9d4e34"/>
+  <polygon points="476,156 724,138 728,792 474,830" fill="#233a4e"/>
+  <polygon points="244,370 364,330 364,790 244,816" fill="#e0a24b"/>
+  <polygon points="535,260 680,292 680,720 535,748" fill="#1f6f63"/>
+  <path d="M129 982 L786 880 L900 1125 L0 1125 Z" fill="#151413"/>
+  <path d="M332 172 L646 146 L900 1125 L520 1125 Z" fill="#e9b15d" opacity=".3"/>
+  <rect x="112" y="985" width="690" height="18" fill="#b78a5d" opacity=".65"/>
+  <circle cx="595" cy="514" r="74" fill="#f0c166" opacity=".82"/>
+</svg>

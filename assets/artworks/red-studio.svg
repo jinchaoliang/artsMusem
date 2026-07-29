@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" role="img" aria-labelledby="title desc">
+  <title id="title">红色工作室</title>
+  <desc id="desc">现代摄影工作室的抽象构图。</desc>
+  <rect width="900" height="1125" fill="#211817"/>
+  <rect x="102" y="88" width="696" height="950" fill="#b44935"/>
+  <rect x="164" y="150" width="572" height="430" fill="#231f20"/>
+  <rect x="206" y="190" width="214" height="318" fill="#f1d5ad"/>
+  <rect x="466" y="190" width="226" height="318" fill="#2f617d"/>
+  <circle cx="334" cy="674" r="94" fill="#1f6e62"/>
+  <path d="M260 814 C300 742 376 742 414 814 L456 986 H218 Z" fill="#f0c268"/>
+  <path d="M508 704 C590 656 674 724 686 836 C628 868 542 868 492 828 C490 778 494 736 508 704 Z" fill="#e7dcc9"/>
+  <rect x="164" y="610" width="572" height="28" fill="#211817"/>
+  <path d="M102 970 C260 922 400 990 534 950 C642 918 724 940 798 902 V1038 H102 Z" fill="#2b2623" opacity=".65"/>
+</svg>

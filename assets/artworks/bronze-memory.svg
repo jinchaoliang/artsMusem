@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" role="img" aria-labelledby="title desc">
+  <title id="title">青铜记忆</title>
+  <desc id="desc">青铜器轮廓与古代纹样。</desc>
+  <rect width="900" height="1125" fill="#ebe0cf"/>
+  <rect x="122" y="92" width="656" height="940" fill="#243b36"/>
+  <path d="M280 350 C262 254 318 170 450 170 C582 170 638 254 620 350 L682 390 L638 826 C630 906 560 960 450 960 C340 960 270 906 262 826 L218 390 Z" fill="#7e7455"/>
+  <path d="M300 380 H600 L570 794 C564 862 516 900 450 900 C384 900 336 862 330 794 Z" fill="#4c6d61"/>
+  <path d="M310 430 C390 382 510 478 590 430" fill="none" stroke="#d1b36d" stroke-width="22"/>
+  <path d="M318 560 C390 520 506 604 582 558" fill="none" stroke="#222f2b" stroke-width="18"/>
+  <path d="M340 706 C412 666 486 746 560 700" fill="none" stroke="#d1b36d" stroke-width="18"/>
+  <circle cx="382" cy="288" r="42" fill="#263b36"/>
+  <circle cx="518" cy="288" r="42" fill="#263b36"/>
+  <g fill="none" stroke="#d1b36d" stroke-width="12">
+    <path d="M220 390 C146 388 126 494 196 530"/>
+    <path d="M680 390 C754 388 774 494 704 530"/>
+  </g>
+  <rect x="172" y="966" width="556" height="20" fill="#d1b36d" opacity=".7"/>
+</svg>

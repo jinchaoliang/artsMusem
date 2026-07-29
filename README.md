@@ -1,0 +1,52 @@
+# 两宋与中世纪：跨时代文物数字博物馆
+
+以公元 960-1279 年为统一时间标尺的数字博物馆，包含跨时代馆藏、时间轴和豆包 AI 导览。
+
+## 参观路径
+
+- `index.html`：以《清明上河图》局部为封面的开始参观页。
+- `timeline.html`：两宋与欧洲中世纪同步时间轴，点击时期展开对称解读。
+- `halls.html`：书画、器具、建筑与造像、武备与市井四个展厅入口。
+- `gallery.html?hall=painting`：展厅文物列表，支持两宋/西方筛选。
+- `artwork.html?id=qingming`：文物档案、工艺解读、对比说明和高清查看器。
+- `end.html`：结束参观页。
+
+## 补充和更换素材
+
+所有内容位于 `data/artworks.json`。每件文物包含：
+
+- `image`：展厅主图。
+- `images`：详情页可浏览的多角度图像数组。
+- `description`、`craft`、`comparison`：介绍、工艺和跨文化比较。
+- `sourceUrl`、`sourceLabel`：可靠资料来源。
+- `status`：设为 `ready` 表示可以公开展示，设为 `pending` 会显示“资料待补录”。
+
+图片统一放在 `assets/song-medieval/`。没有可靠图片时保持 `image` 为空，系统会自动显示正式占位图；不要用相似文物图片替代。
+
+## 本地运行
+
+```bash
+cd /Users/liang/artsMusem
+ARK_API_KEY=你的火山方舟API_Key python3 museum_server.py
+```
+
+打开 `http://127.0.0.1:5174/index.html`。
+
+也可以指定已经开通的豆包模型：
+
+```bash
+ARK_API_KEY=你的API_Key \
+DOUBAO_MODEL=doubao-seed-2-0-lite-260215 \
+python3 museum_server.py
+```
+
+在 VS Code 中打开项目文件夹后，直接在“终端 → 新建终端”执行同样的命令即可。停止服务时按 `Control + C`。
+
+## 豆包 AI 导览
+
+- 所有页面右下角都会显示“问问 AI”，可以查询馆藏、历史时间线、中西比较和参观路线。
+- 服务端会先从 `data/artworks.json` 检索相关馆藏，再将资料交给豆包生成回答。
+- `ARK_API_KEY` 只由 `museum_server.py` 读取，不会发送到网页或写入前端文件。
+- 未设置密钥时，网页和站内资料仍可正常浏览，助手会显示“豆包待配置”。
+
+线上部署时需要运行 `museum_server.py`，或将 `/api/assistant` 迁移到同域的服务端函数。只部署静态 HTML 无法安全调用豆包，因为不能把 API Key 写进浏览器代码。

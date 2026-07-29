@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="公元960至1279年两宋与欧洲中世纪同期时间轴。" />
+  <title>同期时间轴 | 宋 · 中世纪数字博物馆</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header" data-site-header></header>
+  <main>
+    <section class="page-lead section section--compact">
+      <button class="back-link" type="button" data-back>← 返回</button>
+      <p class="eyebrow">PARALLEL TIMELINE · 960-1279</p>
+      <h1>同一时间标尺，<br />两种文明现场</h1>
+      <p>移动鼠标或聚焦时期卡片查看背景；点击时期或关键年份，在下方展开政治、艺术、建筑、出行、宗教与知识的同期解读。</p>
+    </section>
+
+    <section class="timeline-section" aria-labelledby="timelineHeading">
+      <div class="timeline-toolbar section">
+        <div>
+          <h2 id="timelineHeading">公元 960-1279</h2>
+          <p>横向滑动时间轴，沿年份浏览。</p>
+        </div>
+        <div class="timeline-legend" aria-label="图例"><span class="legend-song">两宋</span><span class="legend-west">西方中世纪</span></div>
+      </div>
+      <div class="timeline-scroll" tabindex="0" aria-label="可横向滚动的同期时间轴">
+        <div id="parallelTimeline" class="parallel-timeline" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="period-detail" class="period-section section" aria-labelledby="periodTitle">
+      <div class="section-title-row">
+        <div><p class="eyebrow">CLOSER LOOK</p><h2 id="periodTitle">同期解读</h2></div>
+        <span id="selectedYear" class="selected-year">1127</span>
+      </div>
+      <div id="periodComparison" class="period-comparison"></div>
+      <div class="next-route"><a class="button button--dark" href="./halls.html">前往文物展厅 <span aria-hidden="true">→</span></a></div>
+    </section>
+  </main>
+  <footer class="site-footer" data-site-footer></footer>
+  <script type="module" src="./scripts/timeline.js"></script>
+</body>
+</html>

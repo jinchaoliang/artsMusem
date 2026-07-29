@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" role="img" aria-labelledby="title desc">
+  <title id="title">静水回廊</title>
+  <desc id="desc">抽象的水面、拱形回廊与冷暖光影。</desc>
+  <rect width="900" height="1125" fill="#16201d"/>
+  <rect x="88" y="78" width="724" height="454" rx="12" fill="#e8c780"/>
+  <path d="M142 531 V218 C142 143 203 109 262 109 C331 109 384 160 384 229 V531 Z" fill="#285c55"/>
+  <path d="M428 531 V186 C428 129 475 97 530 97 C591 97 642 142 642 204 V531 Z" fill="#111f2d"/>
+  <path d="M663 531 V260 C663 214 700 188 742 188 C787 188 818 224 818 268 V531 Z" fill="#7d3e31"/>
+  <path d="M88 570 C232 528 338 596 457 562 C596 522 690 552 812 516 V956 C642 1008 520 925 388 972 C263 1016 173 968 88 1000 Z" fill="#203c53"/>
+  <path d="M88 680 C235 628 353 705 486 662 C614 621 704 649 812 612 V718 C663 775 552 704 420 748 C282 794 192 748 88 786 Z" fill="#48a094" opacity=".78"/>
+  <path d="M108 865 C245 817 344 883 472 845 C612 804 688 820 790 792" fill="none" stroke="#e9c279" stroke-width="18" opacity=".7"/>
+  <rect x="88" y="1010" width="724" height="46" fill="#e6d7bf"/>
+</svg>
