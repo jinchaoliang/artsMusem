@@ -52,3 +52,18 @@ python3 museum_server.py
 - 未设置密钥时，网页和站内资料仍可正常浏览，助手会显示“豆包待配置”。
 
 线上部署时需要运行 `museum_server.py`，或将 `/api/assistant` 迁移到同域的服务端函数。只部署静态 HTML 无法安全调用豆包，因为不能把 API Key 写进浏览器代码。
+
+### Vercel 部署
+
+仓库中的 `api/assistant.js` 和 `api/assistant/status.js` 是 Vercel Serverless
+Functions。部署后，前端会通过同域 `/api/assistant` 调用豆包，API Key 不会进入浏览器。
+
+1. 在火山方舟控制台创建新的 API Key，并确认目标豆包模型已经开通。
+2. 打开 Vercel 项目的 `Settings` → `Environment Variables`。
+3. 新增 `ARK_API_KEY`，并勾选 Production、Preview、Development。
+4. 新增 `DOUBAO_MODEL`，值为已开通的模型 ID；默认值见 `.env.example`。
+5. 回到 `Deployments`，对最新部署执行 `Redeploy`。
+6. 访问 `/api/assistant/status`，看到 `"configured": true` 后即可在网页右下角提问。
+
+本地使用 Vercel 开发环境时，可将新密钥放进不会提交的 `.env.local`，然后运行
+`vercel dev`。不要把真实密钥写进 `.env.example`、JavaScript 前端文件或 Git。

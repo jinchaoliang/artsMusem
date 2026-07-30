@@ -84,7 +84,7 @@ export function mountAssistant() {
     const pending = appendPending();
 
     try {
-      const response = await fetch("./api/assistant", {
+      const response = await fetch("/api/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -139,7 +139,7 @@ export function mountAssistant() {
     const status = shell.querySelector("[data-ai-status]");
     const dot = shell.querySelector("[data-ai-status-dot]");
     try {
-      const response = await fetch("./api/assistant/status");
+      const response = await fetch("/api/assistant/status");
       const data = await response.json();
       status.textContent = data.configured ? `豆包 · ${data.model}` : "豆包待配置";
       dot.classList.toggle("is-ready", data.configured);
