@@ -21,6 +21,8 @@
 - `sourceUrl`、`sourceLabel`：可靠资料来源。
 - `status`：设为 `ready` 表示可以公开展示，设为 `pending` 会显示“资料待补录”。
 
+公开展厅目前只保留资料与图片完整的 `ready` 藏品。英文题名、英文导览摘要和四个展厅的英文说明集中维护在 `scripts/artwork-i18n.js`。
+
 图片统一放在 `assets/song-medieval/`。没有可靠图片时保持 `image` 为空，系统会自动显示正式占位图；不要用相似文物图片替代。
 
 ## 本地运行

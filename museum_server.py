@@ -9,7 +9,6 @@ import re
 import urllib.error
 import urllib.parse
 import urllib.request
-from functools import lru_cache
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -26,7 +25,6 @@ MODEL = os.environ.get("DOUBAO_MODEL", "doubao-seed-2-0-lite-260215")
 MAX_BODY = 32 * 1024
 
 
-@lru_cache(maxsize=1)
 def museum_data() -> dict[str, Any]:
     return json.loads(DATA_FILE.read_text(encoding="utf-8"))
 

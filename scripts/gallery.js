@@ -1,4 +1,5 @@
 import { cultureLabel, loadMuseum, mountChrome, pendingLabel } from "./common.js";
+import { chineseArtworkTitle, englishArtwork, HALL_ENGLISH } from "./artwork-i18n.js";
 import { hydrateResilientImages, observeReveals, resilientImage } from "./media.js";
 
 const params = new URLSearchParams(location.search);
@@ -16,7 +17,9 @@ loadMuseum().then(({ halls, artworks }) => {
   document.querySelector("#hallEnglish").textContent = hall.en;
   document.querySelector("#hallTitle").textContent = hall.title;
   document.querySelector("#hallDescription").textContent = hall.description;
+  document.querySelector("#hallDescriptionEn").textContent = HALL_ENGLISH[hall.id]?.description || "";
   document.querySelector("#hallComparison").textContent = hall.comparison;
+  document.querySelector("#hallComparisonEn").textContent = HALL_ENGLISH[hall.id]?.comparison || "";
   renderArtifacts();
 }).catch(showError);
 
@@ -30,10 +33,14 @@ document.querySelectorAll(".filter-button").forEach((button) => {
 
 function renderArtifacts() {
   const visible = activeCulture === "all" ? hallArtworks : hallArtworks.filter((artwork) => artwork.culture === activeCulture);
-  grid.innerHTML = visible.map((artwork) => `<a class="artifact-card reveal ${artwork.status === "pending" ? "is-pending" : ""}" href="./artwork.html?id=${encodeURIComponent(artwork.id)}">
-    <div class="artifact-image" data-media-frame>${resilientImage({ src: artwork.image, alt: artwork.title })}<span class="artifact-status">${pendingLabel(artwork)}</span></div>
-    <div class="artifact-copy"><div><span class="culture-pill culture-pill--${artwork.culture}">${cultureLabel(artwork.culture)}</span><time>${artwork.date}</time></div><h2>${artwork.title}</h2><p>${artwork.artist}</p><b>查看文物 →</b></div>
-  </a>`).join("");
+  grid.innerHTML = visible.map((artwork) => {
+    const english = englishArtwork(artwork.id);
+    const title = chineseArtworkTitle(artwork);
+    return `<a class="artifact-card reveal" href="./artwork.html?id=${encodeURIComponent(artwork.id)}">
+    <div class="artifact-image" data-media-frame>${resilientImage({ src: artwork.image, alt: `${title} / ${english.title}` })}<span class="artifact-status">${pendingLabel(artwork)}</span></div>
+    <div class="artifact-copy"><div><span class="culture-pill culture-pill--${artwork.culture}">${cultureLabel(artwork.culture)}</span><time>${artwork.date}</time></div><h2>${title}</h2><p class="artifact-title-en" lang="en">${english.title}</p><p>${artwork.artist}</p><b>查看文物 / View object →</b></div>
+  </a>`;
+  }).join("");
   hydrateResilientImages(grid);
   observeReveals(grid);
 }
