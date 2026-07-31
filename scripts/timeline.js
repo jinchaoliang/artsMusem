@@ -1,15 +1,19 @@
-import { loadMuseum, mountChrome } from "./common.js";
+import { getLanguage, loadMuseum, mountChrome } from "./common.js";
 import { observeReveals } from "./media.js";
+import { localizedMilestone, localizedPeriod } from "./timeline-i18n.js";
 
 const RANGE_START = 960;
 const RANGE_END = 1279;
 const timeline = document.querySelector("#parallelTimeline");
 const comparison = document.querySelector("#periodComparison");
 const selectedYear = document.querySelector("#selectedYear");
+const english = getLanguage() === "en";
 
 mountChrome("timeline");
 
 loadMuseum().then(({ periods, milestones }) => {
+  periods = periods.map((period) => localizedPeriod(period, english));
+  milestones = milestones.map((milestone) => localizedMilestone(milestone, english));
   renderTimeline(periods, milestones);
   renderComparison(periods, milestones, 1127);
   observeReveals();
@@ -17,8 +21,8 @@ loadMuseum().then(({ periods, milestones }) => {
 
 function renderTimeline(periods, milestones) {
   timeline.innerHTML = `
-    <div class="timeline-culture-label timeline-culture-label--song">中国 · 两宋</div>
-    <div class="timeline-culture-label timeline-culture-label--west">欧洲 · 中世纪</div>
+    <div class="timeline-culture-label timeline-culture-label--song">${english ? "CHINA · SONG" : "中国 · 两宋"}</div>
+    <div class="timeline-culture-label timeline-culture-label--west">${english ? "EUROPE · MEDIEVAL" : "欧洲 · 中世纪"}</div>
     <div class="timeline-axis" aria-hidden="true"></div>
     ${[960, 1000, 1050, 1100, 1127, 1150, 1200, 1250, 1279].map((year) => {
       const left = ((year - RANGE_START) / (RANGE_END - RANGE_START)) * 100;
@@ -58,9 +62,9 @@ function renderComparison(periods, milestones, year) {
   const west = findPeriod(periods, "west", year);
   selectedYear.textContent = String(year);
   comparison.innerHTML = `
-    ${periodDetail(west, "west", "西方", milestones)}
+    ${periodDetail(west, "west", english ? "Medieval West" : "西方", milestones)}
     <div class="period-year-pin" aria-hidden="true"><span>${year}</span></div>
-    ${periodDetail(song, "china", "两宋", milestones)}`;
+    ${periodDetail(song, "china", english ? "Song China" : "两宋", milestones)}`;
   observeReveals(comparison);
 }
 
@@ -79,11 +83,11 @@ function periodDetail(period, culture, label, milestones) {
     <p class="period-subtitle">${period.subtitle}</p>
     <p>${period.summary}</p>
     <dl class="period-facts">${Object.entries(period.facts).map(([key, value]) => `<div><dt>${key}</dt><dd>${value}</dd></div>`).join("")}</dl>
-    <div class="period-events"><strong>关键年份</strong><ul>${events.map((event) => `<li><time>${event.year}</time><span><b>${event.title}</b>${event.description}</span></li>`).join("")}</ul></div>
+    <div class="period-events"><strong>${english ? "Key dates" : "关键年份"}</strong><ul>${events.map((event) => `<li><time>${event.year}</time><span><b>${event.title}</b>${event.description}</span></li>`).join("")}</ul></div>
   </article>`;
 }
 
 function showError(error) {
   console.error(error);
-  timeline.innerHTML = '<p class="error-state">时间轴暂时无法加载，请刷新页面重试。</p>';
+  timeline.innerHTML = `<p class="error-state">${english ? "The timeline could not be loaded. Please refresh the page." : "时间轴暂时无法加载，请刷新页面重试。"}</p>`;
 }

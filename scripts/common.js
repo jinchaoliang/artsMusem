@@ -1,4 +1,5 @@
 import { mountAssistant } from "./assistant.js";
+import { applyStaticLanguage, getLanguage, setLanguage } from "./language.js";
 
 export async function loadMuseum() {
   const response = await fetch("./data/artworks.json");
@@ -7,32 +8,41 @@ export async function loadMuseum() {
 }
 
 export function mountChrome(active = "") {
+  const language = getLanguage();
+  const english = language === "en";
+  applyStaticLanguage();
   const header = document.querySelector("[data-site-header]");
   const footer = document.querySelector("[data-site-footer]");
   if (header) {
     header.innerHTML = `
-      <a class="site-brand" href="./index.html" aria-label="返回博物馆首页">
+      <a class="site-brand" href="./index.html" aria-label="${english ? "Museum home" : "返回博物馆首页"}">
         <span class="brand-seal" aria-hidden="true">宋</span>
-        <span><strong>宋 · 中世纪</strong><small>数字博物馆 / DIGITAL MUSEUM</small></span>
+        <span><strong>${english ? "Song & Medieval" : "宋 · 中世纪"}</strong><small>${english ? "CROSS-ERA DIGITAL MUSEUM" : "跨时代数字博物馆"}</small></span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav">菜单 / Menu</button>
-      <nav id="siteNav" class="site-nav" aria-label="主要导航">
-        ${navLink("index.html", "首页 Home", active === "home")}
-        ${navLink("timeline.html", "时间轴 Timeline", active === "timeline")}
-        ${navLink("halls.html", "文物展厅 Galleries", active === "halls")}
-        ${navLink("end.html", "结束参观 Exit", active === "end")}
-      </nav>`;
+      <div class="header-tools">
+        <nav id="siteNav" class="site-nav" aria-label="${english ? "Main navigation" : "主要导航"}">
+          ${navLink("index.html", english ? "Home" : "首页", active === "home")}
+          ${navLink("timeline.html", english ? "Timeline" : "时间轴", active === "timeline")}
+          ${navLink("halls.html", english ? "Galleries" : "文物展厅", active === "halls")}
+          ${navLink("end.html", english ? "Exit" : "结束参观", active === "end")}
+        </nav>
+        <button class="language-switch" type="button" aria-label="${english ? "切换为中文" : "Switch to English"}">${english ? "中文" : "EN"}</button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav">${english ? "Menu" : "菜单"}</button>
+      </div>`;
     const toggle = header.querySelector(".nav-toggle");
     toggle.addEventListener("click", () => {
       const open = header.classList.toggle("nav-open");
       toggle.setAttribute("aria-expanded", String(open));
     });
+    header.querySelector(".language-switch").addEventListener("click", () => {
+      setLanguage(english ? "zh" : "en");
+    });
   }
   if (footer) {
     footer.innerHTML = `
-      <div><strong>两宋与中世纪：跨时代文物数字博物馆</strong><p>Art and life, 960-1279, viewed across one shared timeline.</p></div>
-      <div><strong>资料说明 / About the records</strong><p>Exhibited records include verified images and collection references for continued study.</p></div>
-      <a href="./halls.html">继续浏览 / Continue <span aria-hidden="true">→</span></a>`;
+      <div><strong>${english ? "Song China & Medieval Europe" : "两宋与中世纪：跨时代文物数字博物馆"}</strong><p>${english ? "Art and life, 960-1279, viewed across one shared timeline." : "以公元 960-1279 年为共同坐标，观察艺术、技术与日常生活。"}</p></div>
+      <div><strong>${english ? "About the records" : "资料说明"}</strong><p>${english ? "The museum presents 32 digital objects with images, collection records, and cross-cultural interpretation." : "本馆呈现 32 件数字藏品，并提供图像、馆藏资料与跨文化解读。"}</p></div>
+      <a href="./halls.html">${english ? "Continue" : "继续浏览"} <span aria-hidden="true">→</span></a>`;
   }
   document.querySelectorAll("[data-back]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -48,9 +58,13 @@ function navLink(href, label, current) {
 }
 
 export function cultureLabel(culture) {
-  return culture === "china" ? "两宋 / Song China" : "西方中世纪 / Medieval West";
+  const english = getLanguage() === "en";
+  if (culture === "china") return english ? "Song China" : "两宋";
+  return english ? "Medieval West" : "西方中世纪";
 }
 
 export function pendingLabel() {
-  return "数字展品 / Digital Object";
+  return getLanguage() === "en" ? "Digital Object" : "数字展品";
 }
+
+export { getLanguage };

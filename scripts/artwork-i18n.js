@@ -30,9 +30,9 @@ export const ARTWORK_ENGLISH = {
     title: "Travelers among Mountains and Streams",
     note: "A towering peak dominates the composition while travelers and pack animals appear at a minute scale below. The painting is a defining statement of Northern Song monumental landscape.",
   },
-  "good-government": {
-    title: "The Effects of Good Government",
-    note: "Ambrogio Lorenzetti presents a thriving city and countryside as the visible result of civic order. Markets, buildings, labor, and dance turn political ideals into an inhabited world.",
+  "cold-food": {
+    title: "Cold Food Observance",
+    note: "Su Shi wrote two poems during the Cold Food Festival while living in exile at Huangzhou. Shifts in scale, spacing, pressure, and rhythm make the handscroll an unusually direct record of hardship and emotional movement.",
   },
   "chartres-glass": {
     title: "Stained Glass of Chartres Cathedral",
@@ -70,17 +70,17 @@ export const ARTWORK_ENGLISH = {
     title: "Beaker with Apes",
     note: "Apes rob a sleeping peddler across the surface of this courtly vessel. Silver, gilding, and freely painted grisaille enamel turn a moralizing comic tale into luxury tableware.",
   },
-  "bronze-censer": {
-    title: "Bronze Censer with Relief Decoration",
-    note: "The pierced cover allowed incense smoke to escape while architectural and figural details gave the suspended vessel the appearance of a miniature sacred structure.",
+  "ding-child-pillow": {
+    title: "Ding Ware Pillow in the Form of a Child",
+    note: "The ceramic pillow takes the form of a child lying across a couch, with the back serving as the resting surface. Ivory glaze, modeled details, and playful imagery unite domestic function with sculpture.",
   },
   "folk-vase": {
     title: "Chasse of Champagnat",
     note: "This house-shaped reliquary from the Limoges region depicts Christ and saints in brilliant champleve enamel. Here the French word chasse means a reliquary shrine, not a hunting scene.",
   },
-  "medieval-zhadou": {
-    title: "The Antioch ‘Chalice’",
-    note: "The openwork outer shell combines grapevines, birds, animals, and twelve seated figures around a silver cup. Quotation marks in the title signal that its identity as a chalice remains debated.",
+  "cizhou-vase": {
+    title: "Cizhou Ware Meiping with Bamboo in Black on White",
+    note: "Bamboo was painted in an iron-rich dark pigment over white slip, giving the ceramic surface the immediacy of brush and ink. The bold contrast is characteristic of northern Cizhou ware.",
   },
   "yingzao-fashi": {
     title: "Hall of the Holy Mother, Jinci Temple, Taiyuan",
@@ -101,6 +101,18 @@ export const ARTWORK_ENGLISH = {
   "gothic-column": {
     title: "Relief of the Betrayal and Arrest of Jesus",
     note: "Four moments are compressed into one crowded relief: Peter sheathing his sword, Christ healing Malchus, the kiss of Judas, and the arrest. It once formed part of the choir screen at Amiens Cathedral.",
+  },
+  "jinci-maid": {
+    title: "Painted Attendant Figures from the Hall of the Holy Mother",
+    note: "The female attendants inside Jinci's Hall of the Holy Mother differ in age, rank, gesture, and expression. Their individualized presence turns a ritual ensemble into an unusually vivid study of courtly life.",
+  },
+  "song-official-stone": {
+    title: "Stone Civil Official from a Northern Song Imperial Tomb",
+    note: "Wearing an official cap and holding a court tablet, the figure stood within the ceremonial avenue of an imperial mausoleum at Gongyi. Its frontal stillness makes bureaucratic rank and dynastic order permanent in stone.",
+  },
+  "wood-guanyin": {
+    title: "Painted Wood Seated Guanyin",
+    note: "The bodhisattva sits in a relaxed yet dignified pose, with a calm expression, delicate hand gestures, and traces of painted ornament. Carved wood gives compassion a direct human presence.",
   },
   "song-hand-saber": {
     title: "Yaozhou Celadon Box for Go Stones",
@@ -126,13 +138,55 @@ export const ARTWORK_ENGLISH = {
     title: "Tip of a Pointer",
     note: "Made in Constantinople, this tiny gold and cloisonne enamel fitting once capped a pointer used in reading or ritual. A practical tool was given the finish of a jewel.",
   },
+  "cuju-mirror": {
+    title: "Bronze Mirror with a Cuju Scene",
+    note: "The back of this mirror depicts figures playing cuju in a garden. Their movement, the suspended ball, and surrounding plants preserve rare visual evidence of sport and leisure in Song society.",
+  },
+  "tea-grinder": {
+    title: "Ceramic Tea Grinder",
+    note: "A boat-shaped trough and circular wheel form a compact device for grinding tea. The object evokes the careful preparation of powdered tea and makes a familiar mechanical action visible.",
+  },
+};
+
+export const ARTWORK_META_ENGLISH = {
+  qingming: { maker: "Zhang Zeduan", date: "Early 12th century, Northern Song", period: "High Northern Song", medium: "Handscroll; ink and color on silk", collection: "Palace Museum, Beijing" },
+  "thousand-li": { maker: "Wang Ximeng", date: "c. 1113, Northern Song", period: "High Northern Song", medium: "Handscroll; mineral color on silk", collection: "Palace Museum, Beijing" },
+  travelers: { maker: "Fan Kuan", date: "c. 1000, Northern Song", period: "Early Northern Song", medium: "Ink and color on silk", collection: "National Palace Museum, Taipei" },
+  "cold-food": { maker: "Su Shi", date: "c. 1082, Northern Song", period: "High Northern Song", medium: "Handscroll; ink on paper", collection: "National Palace Museum, Taipei" },
+  "chartres-glass": { maker: "Unknown artisans", date: "c. 1200-1235", period: "Early Gothic", medium: "Stained glass and lead", collection: "Chartres Cathedral, France" },
+  "book-hours-child": { maker: "Giotto di Bondone", date: "c. 1305, comparative extension", period: "Italian Gothic and Proto-Renaissance", medium: "Fresco", collection: "Arena Chapel, Padua" },
+  "monastery-travel": { maker: "Unknown Constantinopolitan painter", date: "Early 12th century", period: "Komnenian Byzantine", medium: "Tempera and gold on wood", collection: "State Tretyakov Gallery, Moscow" },
+  "tres-riches": { maker: "Giotto di Bondone", date: "c. 1310, comparative extension", period: "Italian Gothic and Proto-Renaissance", medium: "Tempera and gold on wood", collection: "Uffizi Galleries, Florence" },
+  "ru-dish": { maker: "Qingliangsi kiln", date: "c. 1086-1125, Northern Song", period: "High Northern Song", medium: "Stoneware with sky-blue glaze", collection: "National Museum of China" },
+  "longquan-zhadou": { maker: "Jingdezhen kiln", date: "Northern Song", period: "High Northern Song", medium: "Porcelain with carved qingbai glaze", collection: "Palace Museum, Beijing" },
+  "bertinus-chalice": { maker: "Brother Bertinus", date: "1222", period: "Early Gothic", medium: "Silver and gilt silver", collection: "The Met Cloisters" },
+  "child-reliquary": { maker: "Unknown Byzantine silversmith", date: "c. 500-550, historical prelude", period: "Early Byzantine", medium: "Silver and gilt silver", collection: "The Met Cloisters" },
+  "french-goblet": { maker: "South Netherlandish workshop", date: "c. 1425-1450, comparative extension", period: "Late Gothic Burgundy", medium: "Silver, gilt silver, and painted enamel", collection: "The Met Cloisters" },
+  "ding-child-pillow": { maker: "Ding kiln", date: "11th-12th century, Song dynasty", period: "High Northern Song", medium: "Molded and impressed porcelain with white glaze", collection: "Palace Museum, Beijing" },
+  "folk-vase": { maker: "Limoges workshop", date: "c. 1150", period: "Romanesque", medium: "Champleve enamel on gilt copper", collection: "The Metropolitan Museum of Art" },
+  "cizhou-vase": { maker: "Cizhou kiln", date: "11th-13th century, Song dynasty", period: "Song dynasty", medium: "Ceramic with black painting over white slip", collection: "Palace Museum, Beijing" },
+  "yingzao-fashi": { maker: "Unknown Northern Song builders", date: "1023-1032; restored 1102", period: "High Northern Song", medium: "Timber architecture, glazed tile, and painted clay", collection: "Jinci Museum, Taiyuan" },
+  "chartres-madonna": { maker: "Unknown stone workshop", date: "12th-13th century", period: "Early Gothic", medium: "Limestone", collection: "Chartres Cathedral, France" },
+  "notre-dame-kings": { maker: "Saint-Denis workshop", date: "c. 1150-1160", period: "Romanesque to Gothic transition", medium: "Limestone", collection: "The Metropolitan Museum of Art" },
+  "rottgen-pieta": { maker: "Unknown Rhenish sculptor", date: "c. 1300-1325, comparative extension", period: "Gothic", medium: "Painted wood", collection: "LVR-LandesMuseum Bonn" },
+  "gothic-column": { maker: "Amiens workshop", date: "1264-1288", period: "Early Gothic", medium: "Limestone with traces of paint and gilding", collection: "The Metropolitan Museum of Art" },
+  "jinci-maid": { maker: "Unknown Northern Song sculptors", date: "11th century, Northern Song", period: "High Northern Song", medium: "Painted clay", collection: "Jinci Museum, Taiyuan" },
+  "song-official-stone": { maker: "Unknown Northern Song stone carvers", date: "10th-12th century, Northern Song", period: "Northern Song", medium: "Carved limestone", collection: "Northern Song Imperial Tombs, Gongyi" },
+  "wood-guanyin": { maker: "Unknown Northern Song woodcarver", date: "10th-12th century, Northern Song", period: "Northern Song", medium: "Wood with pigment and traces of gilding", collection: "The Metropolitan Museum of Art" },
+  "song-hand-saber": { maker: "Yaozhou kiln", date: "Northern Song", period: "High Northern Song", medium: "Carved celadon-glazed stoneware", collection: "Collection attribution under review" },
+  "mingdao-coin": { maker: "Northern Song imperial mint", date: "976-984, Northern Song", period: "Early Northern Song", medium: "Cast gold", collection: "National Museum of China" },
+  "knight-mail-sword": { maker: "Constantinopolitan scribes and painters", date: "c. 1100", period: "Middle Byzantine", medium: "Tempera, gold, and ink on parchment; leather binding", collection: "The Metropolitan Museum of Art" },
+  "weights-coins": { maker: "German silversmith", date: "c. 1230-1250", period: "Early Gothic", medium: "Silver and gilt silver", collection: "The Met Cloisters" },
+  "tournament-mirror": { maker: "South Netherlandish painter", date: "c. 1475-1480, comparative extension", period: "Late Gothic Burgundy", medium: "Layered paperboard, ink, paint, glaze, gold, and silver", collection: "The Met Cloisters" },
+  "medieval-grinder": { maker: "Constantinopolitan workshop", date: "1080-1150", period: "Middle Byzantine", medium: "Gold and cloisonne enamel", collection: "The Metropolitan Museum of Art" },
+  "cuju-mirror": { maker: "Unknown Song bronze caster", date: "10th-13th century, Song dynasty", period: "Song dynasty", medium: "Cast bronze with relief decoration", collection: "National Museum of China" },
+  "tea-grinder": { maker: "Unknown Song potter", date: "10th-13th century, Song dynasty", period: "Song dynasty", medium: "Molded and fired earthenware", collection: "The Metropolitan Museum of Art" },
 };
 
 const CHINESE_TITLE_OVERRIDES = {
   "child-reliquary": "安提阿“圣杯”",
   "french-goblet": "猿猴纹烧杯",
   "folk-vase": "尚帕尼亚圣物匣",
-  "medieval-zhadou": "安提阿圣杯",
   "notre-dame-kings": "国王的立柱雕像",
   "rottgen-pieta": "圣母怜子像",
   "gothic-column": "耶稣受辱与被捕的场景",
@@ -144,6 +198,10 @@ const CHINESE_TITLE_OVERRIDES = {
 
 export function englishArtwork(id) {
   return ARTWORK_ENGLISH[id] || { title: "", note: "" };
+}
+
+export function englishArtworkMeta(id) {
+  return ARTWORK_META_ENGLISH[id] || {};
 }
 
 export function chineseArtworkTitle(artwork) {

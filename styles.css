@@ -71,6 +71,7 @@ img { display: block; max-width: 100%; }
   font-weight: 800;
 }
 .site-nav { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: 14px; }
+.header-tools { display: flex; align-items: center; gap: 22px; }
 .site-header--overlay .site-nav { color: rgba(255,255,255,0.76); }
 .site-nav a { position: relative; padding: 26px 0 24px; }
 .site-nav a::after { content: ""; position: absolute; right: 0; bottom: 17px; left: 0; height: 1px; background: currentColor; transform: scaleX(0); transition: transform 220ms ease; }
@@ -78,6 +79,26 @@ img { display: block; max-width: 100%; }
 .site-nav a[aria-current="page"] { color: var(--ink); }
 .site-header--overlay .site-nav a[aria-current="page"] { color: #fff; }
 .nav-toggle { display: none; border: 1px solid currentColor; border-radius: 999px; background: transparent; padding: 8px 14px; }
+.language-switch {
+  display: grid;
+  flex: 0 0 50px;
+  min-width: 50px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  padding: 0 9px;
+  color: inherit;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.language-switch:hover { background: rgba(127,127,127,0.1); }
+.language-en h1, .language-en h2, .language-en .hall-copy strong, .language-en .detail-head h1 {
+  font-family: Georgia, "Times New Roman", serif;
+}
 
 .section { padding: 88px 6vw; }
 .section--compact { padding-top: 66px; padding-bottom: 64px; }
@@ -439,6 +460,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 760px) {
   :root { --header-height: 64px; }
   .site-header { min-height: var(--header-height); padding: 0 18px; }
+  .header-tools { gap: 8px; }
   .brand-seal { width: 36px; height: 36px; }
   .nav-toggle { display: inline-flex; }
   .site-nav { position: absolute; top: 64px; right: 12px; left: 12px; display: none; align-items: stretch; flex-direction: column; gap: 0; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--panel); box-shadow: var(--shadow); }
