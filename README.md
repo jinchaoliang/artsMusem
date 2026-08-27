@@ -13,6 +13,8 @@
 - `halls.html`：书画、器具、建筑与造像、武备与市井四个展厅入口。
 - `gallery.html?hall=painting`：展厅文物列表，支持两宋/西方筛选。
 - `artwork.html?id=qingming`：文物档案、工艺解读、对比说明和高清查看器。
+- `comparison.html?id=language-of-power`：跨文化策展专题阅读页。
+- `admin.html`：密码保护的策展内容上传与管理页。
 - `end.html`：结束参观页。
 
 ## 补充和更换素材
@@ -33,7 +35,9 @@
 
 ```bash
 cd /Users/liang/artsMusem
-ARK_API_KEY=你的火山方舟API_Key python3 museum_server.py
+ARK_API_KEY=你的火山方舟API_Key \
+MUSEUM_ADMIN_PASSWORD=你的管理密码 \
+python3 museum_server.py
 ```
 
 打开 `http://127.0.0.1:5174/index.html`。
@@ -47,6 +51,19 @@ python3 museum_server.py
 ```
 
 在 VS Code 中打开项目文件夹后，直接在“终端 → 新建终端”执行同样的命令即可。停止服务时按 `Control + C`。
+
+## 自主上传策展专题
+
+访问 `/admin.html`，输入启动服务时设置的 `MUSEUM_ADMIN_PASSWORD`，即可自行：
+
+- 选择专题所属展厅，保存草稿或立即发布。
+- 填写中英文标题、导语、问题、正文与结论。
+- 上传两件作品图片；浏览器会在上传前自动压缩大图。
+- 填写作品年代、短评和馆藏来源，后续可编辑或删除。
+
+本地上传的内容保存在 `data/custom-comparisons.json`，图片保存在
+`res/uploads/`。项目内置专题保存在 `data/comparisons.json`，两类内容会在
+展厅中自动合并显示。上传专题不会改变每馆 8 件、全馆 32 件的藏品数量。
 
 ## 豆包 AI 导览
 
@@ -68,6 +85,14 @@ Functions。部署后，前端会通过同域 `/api/assistant` 调用豆包，AP
 4. 新增 `DOUBAO_MODEL`，值为已开通的模型 ID；默认值见 `.env.example`。
 5. 回到 `Deployments`，对最新部署执行 `Redeploy`。
 6. 访问 `/api/assistant/status`，看到 `"configured": true` 后即可在网页右下角提问。
+
+要在 Vercel 上使用内容管理，还需要：
+
+1. 在项目 `Storage` 中创建一个 **Public Blob** 存储并连接到当前项目；Vercel 会自动添加 `BLOB_READ_WRITE_TOKEN`。
+2. 在 `Settings` → `Environment Variables` 添加 `MUSEUM_ADMIN_PASSWORD`，使用单独的强密码，并勾选 Production 与 Preview。
+3. 重新部署后访问 `/admin.html`。图片和专题数据会写入 Blob，发布后所有访客都能看到。
+
+管理密码和 `BLOB_READ_WRITE_TOKEN` 都只能放在 Vercel 环境变量中，不要写入网页、Git 或聊天记录。
 
 本地使用 Vercel 开发环境时，可将新密钥放进不会提交的 `.env.local`，然后运行
 `vercel dev`。不要把真实密钥写进 `.env.example`、JavaScript 前端文件或 Git。

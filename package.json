@@ -1,0 +1,9 @@
+{
+  "name": "song-medieval-digital-museum",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Song China and Medieval Europe digital museum",
+  "dependencies": {
+    "@vercel/blob": "^2.3.0"
+  }
+}

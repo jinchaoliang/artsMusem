@@ -5,6 +5,8 @@ const PAGE_TITLES = {
   "halls.html": ["文物展厅 | 宋 · 中世纪数字博物馆", "Collection Galleries | Song & Medieval Digital Museum"],
   "gallery.html": ["主题展厅 | 宋 · 中世纪数字博物馆", "Gallery | Song & Medieval Digital Museum"],
   "artwork.html": ["文物详情 | 宋 · 中世纪数字博物馆", "Object Record | Song & Medieval Digital Museum"],
+  "comparison.html": ["策展专题 | 宋 · 中世纪数字博物馆", "Curatorial Essay | Song & Medieval Digital Museum"],
+  "admin.html": ["内容管理 | 宋 · 中世纪数字博物馆", "Content Studio | Song & Medieval Digital Museum"],
   "end.html": ["结束参观 | 宋 · 中世纪数字博物馆", "End of Visit | Song & Medieval Digital Museum"],
 };
 

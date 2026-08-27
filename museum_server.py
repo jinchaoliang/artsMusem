@@ -6,6 +6,10 @@ from __future__ import annotations
 import json
 import os
 import re
+import base64
+import binascii
+import hmac
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -17,27 +21,134 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent
 DATA_FILE = ROOT / "data" / "artworks.json"
+COMPARISONS_FILE = ROOT / "data" / "comparisons.json"
+CUSTOM_COMPARISONS_FILE = ROOT / "data" / "custom-comparisons.json"
+UPLOAD_DIR = ROOT / "res" / "uploads"
 CHAT_URL = os.environ.get(
     "ARK_CHAT_URL",
     "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
 )
 MODEL = os.environ.get("DOUBAO_MODEL", "doubao-seed-2-0-lite-260215")
-MAX_BODY = 32 * 1024
+MAX_CHAT_BODY = 32 * 1024
+MAX_CONTENT_BODY = 6 * 1024 * 1024
+MAX_IMAGE_BYTES = 3 * 1024 * 1024
 
 
 def museum_data() -> dict[str, Any]:
     return json.loads(DATA_FILE.read_text(encoding="utf-8"))
 
 
+def custom_comparisons() -> list[dict[str, Any]]:
+    if not CUSTOM_COMPARISONS_FILE.exists():
+        return []
+    payload = json.loads(CUSTOM_COMPARISONS_FILE.read_text(encoding="utf-8"))
+    return payload.get("comparisons", []) if isinstance(payload, dict) else []
+
+
+def all_comparisons() -> list[dict[str, Any]]:
+    built_in = json.loads(COMPARISONS_FILE.read_text(encoding="utf-8")).get("comparisons", [])
+    combined = {item.get("id"): item for item in built_in if item.get("id")}
+    combined.update({item.get("id"): item for item in custom_comparisons() if item.get("id")})
+    return [item for item in combined.values() if item.get("status") == "published"]
+
+
+def write_custom_comparisons(comparisons: list[dict[str, Any]]) -> None:
+    CUSTOM_COMPARISONS_FILE.write_text(
+        json.dumps({"comparisons": comparisons}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+def clean_text(value: Any, maximum: int) -> str:
+    return str(value or "").strip()[:maximum]
+
+
+def clean_pair(value: Any, maximum: int) -> dict[str, str]:
+    source = value if isinstance(value, dict) else {}
+    return {"zh": clean_text(source.get("zh"), maximum), "en": clean_text(source.get("en"), maximum)}
+
+
+def clean_http_url(value: Any) -> str:
+    text = clean_text(value, 1000)
+    parsed = urllib.parse.urlparse(text)
+    return text if parsed.scheme in {"http", "https"} and parsed.netloc else ""
+
+
+def clean_image_url(value: Any) -> str:
+    text = clean_text(value, 1000)
+    return text if text.startswith(("./", "/", "https://")) else ""
+
+
+def normalize_comparison(payload: dict[str, Any]) -> dict[str, Any]:
+    raw_id = clean_text(payload.get("id"), 100).lower()
+    comparison_id = re.sub(r"[^a-z0-9-]+", "-", raw_id).strip("-")[:80] or f"comparison-{int(time.time() * 1000)}"
+    raw_items = payload.get("items") if isinstance(payload.get("items"), list) else []
+    if len(raw_items) != 2:
+        raise ValueError("每篇专题需要两件对比作品。")
+    items = []
+    for index, raw_item in enumerate(raw_items):
+        item = raw_item if isinstance(raw_item, dict) else {}
+        items.append({
+            "culture": "china" if index == 0 else "west",
+            "title": clean_pair(item.get("title"), 180),
+            "date": clean_pair(item.get("date"), 120),
+            "note": clean_pair(item.get("note"), 700),
+            "image": clean_image_url(item.get("image")),
+            "imageData": clean_text(item.get("imageData"), 4_300_000),
+            "sourceUrl": clean_http_url(item.get("sourceUrl")),
+            "sourceLabel": clean_text(item.get("sourceLabel"), 160),
+        })
+    raw_body = payload.get("body") if isinstance(payload.get("body"), dict) else {}
+    body = {
+        language: [clean_text(entry, 3000) for entry in raw_body.get(language, [])[:20] if clean_text(entry, 3000)]
+        for language in ("zh", "en")
+    }
+    comparison = {
+        "id": comparison_id,
+        "hall": payload.get("hall") if payload.get("hall") in {"painting", "objects", "architecture", "daily"} else "objects",
+        "status": "draft" if payload.get("status") == "draft" else "published",
+        "featured": bool(payload.get("featured")),
+        "createdAt": clean_text(payload.get("createdAt"), 40) or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "title": clean_pair(payload.get("title"), 160),
+        "deck": clean_pair(payload.get("deck"), 600),
+        "question": clean_pair(payload.get("question"), 240),
+        "items": items,
+        "body": body,
+        "conclusion": clean_pair(payload.get("conclusion"), 1000),
+    }
+    if not all((comparison["title"]["zh"], comparison["title"]["en"], body["zh"], body["en"])):
+        raise ValueError("请完整填写中英文标题和正文。")
+    return comparison
+
+
+def save_uploaded_image(data_url: str, comparison_id: str, side: str) -> str:
+    match = re.fullmatch(r"data:image/(?:jpeg|jpg|png|webp);base64,([A-Za-z0-9+/=]+)", data_url)
+    if not match:
+        raise ValueError("图片格式不受支持。")
+    image = base64.b64decode(match.group(1), validate=True)
+    if not image or len(image) > MAX_IMAGE_BYTES:
+        raise ValueError("压缩后的单张图片不能超过 3MB。")
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    filename = f"{comparison_id}-{side}-{int(time.time() * 1000)}.jpg"
+    (UPLOAD_DIR / filename).write_bytes(image)
+    return f"./res/uploads/{filename}"
+
+
 def searchable_text(item: dict[str, Any]) -> str:
     values: list[str] = []
-    for value in item.values():
+
+    def collect(value: Any) -> None:
         if isinstance(value, str):
             values.append(value)
         elif isinstance(value, list):
-            values.extend(str(entry) for entry in value if isinstance(entry, (str, int)))
+            for entry in value:
+                collect(entry)
         elif isinstance(value, dict):
-            values.extend(str(entry) for entry in value.values())
+            for entry in value.values():
+                collect(entry)
+
+    collect(item)
     return " ".join(values).lower()
 
 
@@ -55,7 +166,8 @@ def query_terms(question: str) -> list[str]:
 
 def relevance(item: dict[str, Any], question: str, terms: list[str]) -> int:
     text = searchable_text(item)
-    title = str(item.get("title", "")).lower()
+    raw_title = item.get("title", "")
+    title = searchable_text(raw_title) if isinstance(raw_title, dict) else str(raw_title).lower()
     score = sum((len(term) + (4 if term in title else 0)) for term in terms if term in text)
     if title and title in question.lower():
         score += 30
@@ -125,12 +237,29 @@ def build_context(question: str, page: dict[str, str]) -> str:
         if item.get("id") == hall_id or relevance(item, question, terms) > 0
     ][:3]
 
+    comparisons = all_comparisons()
+    pinned_comparisons = [item for item in comparisons if item.get("id") == artwork_id]
+    ranked_comparisons = sorted(
+        comparisons,
+        key=lambda item: relevance(item, question, terms),
+        reverse=True,
+    )
+    selected_comparisons: list[dict[str, Any]] = []
+    for item in pinned_comparisons + ranked_comparisons:
+        if item in selected_comparisons:
+            continue
+        if item in pinned_comparisons or relevance(item, question, terms) > 0:
+            selected_comparisons.append(item)
+        if len(selected_comparisons) >= 3:
+            break
+
     context = {
         "museum": data["museum"],
         "currentPage": page,
         "relevantArtworks": [compact_artwork(item) for item in selected_artworks],
         "relevantHistory": selected_history,
         "relevantHalls": selected_halls,
+        "relevantCuratorialEssays": selected_comparisons,
     }
     return json.dumps(context, ensure_ascii=False, separators=(",", ":"))
 
@@ -216,7 +345,8 @@ class MuseumHandler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
     def do_GET(self) -> None:
-        path = urllib.parse.urlparse(self.path).path
+        parsed = urllib.parse.urlparse(self.path)
+        path = parsed.path
         if path == "/api/assistant/status":
             self.send_json(
                 HTTPStatus.OK,
@@ -226,15 +356,32 @@ class MuseumHandler(SimpleHTTPRequestHandler):
                 },
             )
             return
+        if path == "/api/content":
+            include_drafts = urllib.parse.parse_qs(parsed.query).get("includeDrafts", [""])[0] == "1"
+            if include_drafts and not self.is_admin():
+                self.send_json(HTTPStatus.UNAUTHORIZED, {"error": "管理密码不正确。"})
+                return
+            if include_drafts and not self.admin_configured():
+                self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "内容管理密码尚未配置。请先设置 MUSEUM_ADMIN_PASSWORD。"})
+                return
+            comparisons = custom_comparisons()
+            if not include_drafts:
+                comparisons = [item for item in comparisons if item.get("status") == "published"]
+            self.send_json(HTTPStatus.OK, {"comparisons": comparisons, "configured": self.admin_configured()})
+            return
         super().do_GET()
 
     def do_POST(self) -> None:
-        if urllib.parse.urlparse(self.path).path != "/api/assistant":
+        path = urllib.parse.urlparse(self.path).path
+        if path == "/api/content":
+            self.handle_content_save()
+            return
+        if path != "/api/assistant":
             self.send_json(HTTPStatus.NOT_FOUND, {"error": "接口不存在。"})
             return
         try:
             content_length = int(self.headers.get("Content-Length", "0"))
-            if content_length <= 0 or content_length > MAX_BODY:
+            if content_length <= 0 or content_length > MAX_CHAT_BODY:
                 raise ValueError("请求内容过长或为空。")
             payload = json.loads(self.rfile.read(content_length).decode("utf-8"))
             messages = validate_messages(payload.get("messages"))
@@ -259,6 +406,86 @@ class MuseumHandler(SimpleHTTPRequestHandler):
                 HTTPStatus.INTERNAL_SERVER_ERROR,
                 {"error": "导览服务发生错误，请稍后再试。"},
             )
+
+    def do_DELETE(self) -> None:
+        if urllib.parse.urlparse(self.path).path != "/api/content":
+            self.send_json(HTTPStatus.NOT_FOUND, {"error": "接口不存在。"})
+            return
+        if not self.is_admin():
+            self.send_json(HTTPStatus.UNAUTHORIZED, {"error": "管理密码不正确。"})
+            return
+        try:
+            payload = self.read_json_body(MAX_CHAT_BODY)
+            comparison_id = re.sub(r"[^a-z0-9-]+", "-", clean_text(payload.get("id"), 80).lower()).strip("-")
+            comparisons = custom_comparisons()
+            removed = next((item for item in comparisons if item.get("id") == comparison_id), None)
+            if removed:
+                for item in removed.get("items", []):
+                    image = clean_image_url(item.get("image"))
+                    if image.startswith("./res/uploads/"):
+                        path = ROOT / image.removeprefix("./")
+                        if path.is_file() and path.parent == UPLOAD_DIR:
+                            path.unlink()
+            write_custom_comparisons([item for item in comparisons if item.get("id") != comparison_id])
+            self.send_json(HTTPStatus.OK, {"deleted": comparison_id})
+        except (ValueError, json.JSONDecodeError) as error:
+            self.send_json(HTTPStatus.BAD_REQUEST, {"error": str(error)})
+        except Exception:
+            self.send_json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "删除失败，请稍后再试。"})
+
+    def handle_content_save(self) -> None:
+        if not self.admin_configured():
+            self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "内容管理密码尚未配置。请先设置 MUSEUM_ADMIN_PASSWORD。"})
+            return
+        if not self.is_admin():
+            self.send_json(HTTPStatus.UNAUTHORIZED, {"error": "管理密码不正确。"})
+            return
+        try:
+            payload = self.read_json_body(MAX_CONTENT_BODY)
+            comparison = normalize_comparison(payload)
+            comparisons = custom_comparisons()
+            previous = next((item for item in comparisons if item.get("id") == comparison["id"]), None)
+            for index, side in enumerate(("a", "b")):
+                item = comparison["items"][index]
+                previous_image = previous.get("items", [{}, {}])[index].get("image", "") if previous else ""
+                if item["imageData"]:
+                    new_image = save_uploaded_image(item["imageData"], comparison["id"], side)
+                    if previous_image.startswith("./res/uploads/"):
+                        old_path = ROOT / previous_image.removeprefix("./")
+                        if old_path.is_file() and old_path.parent == UPLOAD_DIR:
+                            old_path.unlink()
+                    item["image"] = new_image
+                elif not item["image"]:
+                    item["image"] = previous_image
+                item.pop("imageData", None)
+                if not item["image"]:
+                    raise ValueError("新专题需要上传两张作品图片。")
+            updated = [item for item in comparisons if item.get("id") != comparison["id"]]
+            updated.append(comparison)
+            updated.sort(key=lambda item: str(item.get("updatedAt", "")), reverse=True)
+            write_custom_comparisons(updated)
+            self.send_json(HTTPStatus.OK, {"comparison": comparison})
+        except (ValueError, json.JSONDecodeError, binascii.Error) as error:
+            self.send_json(HTTPStatus.BAD_REQUEST, {"error": str(error)})
+        except Exception:
+            self.send_json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "保存失败，请稍后再试。"})
+
+    def read_json_body(self, maximum: int) -> dict[str, Any]:
+        content_length = int(self.headers.get("Content-Length", "0"))
+        if content_length <= 0 or content_length > maximum:
+            raise ValueError("请求内容过长或为空。")
+        payload = json.loads(self.rfile.read(content_length).decode("utf-8"))
+        if not isinstance(payload, dict):
+            raise ValueError("请求内容格式不正确。")
+        return payload
+
+    def admin_configured(self) -> bool:
+        return bool(os.environ.get("MUSEUM_ADMIN_PASSWORD", "").strip())
+
+    def is_admin(self) -> bool:
+        expected = os.environ.get("MUSEUM_ADMIN_PASSWORD", "").strip()
+        received = self.headers.get("X-Museum-Admin", "")
+        return bool(expected) and hmac.compare_digest(expected, received)
 
     def send_json(self, status: HTTPStatus, payload: dict[str, Any]) -> None:
         encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")

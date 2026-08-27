@@ -1,0 +1,80 @@
+{
+  "comparisons": [
+    {
+      "id": "language-of-power",
+      "hall": "objects",
+      "status": "published",
+      "featured": true,
+      "createdAt": "2026-08-27T00:00:00.000Z",
+      "updatedAt": "2026-08-27T00:00:00.000Z",
+      "title": {
+        "zh": "权力的视觉语言",
+        "en": "The Visual Language of Power"
+      },
+      "deck": {
+        "zh": "宋代白瓷与欧洲纹章如何把身份、血统与审美品位转化为可见的权力。",
+        "en": "How Song white porcelain and European heraldry made status, lineage, and cultivated taste visible."
+      },
+      "question": {
+        "zh": "器物如何使权力变得可见？",
+        "en": "How do objects make power visible?"
+      },
+      "items": [
+        {
+          "culture": "china",
+          "title": {
+            "zh": "宋 定窑白瓷划花龙纹盘",
+            "en": "Dish with Dragon"
+          },
+          "date": {
+            "zh": "宋代（960-1279）",
+            "en": "Song dynasty (960-1279)"
+          },
+          "note": {
+            "zh": "温润白釉、刻划龙纹与克制的器形共同构成含蓄的精英身份表达。",
+            "en": "A restrained form, warm white glaze, and incised dragon create an understated expression of elite identity."
+          },
+          "image": "./res/comparisons/language-of-power-ding-dish.jpg",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/42459",
+          "sourceLabel": "The Metropolitan Museum of Art"
+        },
+        {
+          "culture": "west",
+          "title": {
+            "zh": "Pierre de Dreux 的纹章剑首",
+            "en": "Sword Pommel with the Arms of Pierre de Dreux"
+          },
+          "date": {
+            "zh": "约 1240-1250 年",
+            "en": "ca. 1240-1250"
+          },
+          "note": {
+            "zh": "盾徽上的色彩与图形构成可以被识别的身份编码，把器物与具体家族相连。",
+            "en": "Color and heraldic devices form a recognizable identity code linking the object to a particular family."
+          },
+          "image": "./res/comparisons/language-of-power-sword-pommel.jpg",
+          "sourceUrl": "https://www.metmuseum.org/art/collection/search/27619",
+          "sourceLabel": "The Metropolitan Museum of Art"
+        }
+      ],
+      "body": {
+        "zh": [
+          "单独来看，一件是以白釉与刻划龙纹见长的宋代瓷器，一件是饰有家族纹章的欧洲贵族剑首；并置之后，两件器物呈现出的不仅是装饰风格的差异，更是两种不同的权力视觉语言。",
+          "定窑龙纹盘的尊贵并不依赖强烈的色彩或繁密装饰。龙纹隐现于温润的白釉之下，与器形、材质和精细工艺共同构成相对含蓄的身份表达。在宋代精英文化中，器物的价值可以通过审美品位、制作工艺以及具有特定文化意义的纹样得到体现。识别这些特征，本身需要共享的文化知识。",
+          "Pierre de Dreux 的剑首体现了另一套视觉体系。其纹章并非单纯的装饰，而是与具体人物、家族及其社会身份相联系。色彩、图形与盾徽构成可以被辨认的身份编码，使器物成为血统、归属与贵族地位的公开标识。",
+          "因此，两件文物之间最值得关注的并非简单的“简洁与繁复”，而是权力如何被编码：一者更多通过工艺、品位与象征意义建立精英身份，另一者则通过明确的纹章系统，将权力与特定个人、家族和血统直接联系。"
+        ],
+        "en": [
+          "Seen separately, one is a Song ceramic distinguished by white glaze and an incised dragon; the other is a European aristocratic sword pommel marked with family arms. Placed together, they reveal more than a difference in decoration. They present two distinct visual languages of power.",
+          "The prestige of the Ding dish does not depend on intense color or dense ornament. Its dragon appears subtly beneath the warm white glaze, while form, material, and precise workmanship create an understated expression of status. Within Song elite culture, value could be communicated through cultivated taste, technical refinement, and motifs carrying shared cultural meaning.",
+          "The pommel of Pierre de Dreux belongs to another visual system. Its heraldry is not merely decorative: it is attached to a named person, family, and social position. Colors, shapes, and the structure of the shield operate as recognizable codes of identity, turning the object into a public sign of lineage, allegiance, and aristocratic rank.",
+          "The most revealing contrast is therefore not simply restraint versus complexity, but the way power is encoded. One object constructs elite identity through craft, taste, and symbolic association; the other uses an explicit heraldic system to connect authority directly to an individual, family, and bloodline."
+        ]
+      },
+      "conclusion": {
+        "zh": "权力并没有一种普遍的外观。只有当一个社会理解并认可某套视觉密码时，器物上的纹样才真正成为权力的象征。",
+        "en": "Power has no universal appearance. A motif becomes a sign of authority only when a society understands and recognizes the visual code it belongs to."
+      }
+    }
+  ]
+}

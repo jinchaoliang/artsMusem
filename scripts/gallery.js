@@ -1,5 +1,6 @@
 import { cultureLabel, getLanguage, loadMuseum, mountChrome, pendingLabel } from "./common.js";
 import { chineseArtworkTitle, englishArtwork, englishArtworkMeta, HALL_ENGLISH } from "./artwork-i18n.js";
+import { escapeHtml, loadComparisons, localized, safeUrl } from "./comparisons.js";
 import { hydrateResilientImages, observeReveals, resilientImage } from "./media.js";
 
 const params = new URLSearchParams(location.search);
@@ -22,6 +23,7 @@ loadMuseum().then(({ halls, artworks }) => {
   document.querySelector("#hallComparison").textContent = isEnglish ? HALL_ENGLISH[hall.id]?.comparison || "" : hall.comparison;
   document.querySelector("#hallComparisonEn").hidden = true;
   renderArtifacts();
+  renderComparisons();
 }).catch(showError);
 
 document.querySelectorAll(".filter-button").forEach((button) => {
@@ -44,6 +46,24 @@ function renderArtifacts() {
   }).join("");
   hydrateResilientImages(grid);
   observeReveals(grid);
+}
+
+async function renderComparisons() {
+  const section = document.querySelector("#curatorialStories");
+  const comparisonGrid = document.querySelector("#comparisonGrid");
+  const comparisons = (await loadComparisons()).filter((item) => item.hall === hallId);
+  if (!comparisons.length) return;
+  section.hidden = false;
+  comparisonGrid.innerHTML = comparisons.map((comparison) => {
+    const title = localized(comparison.title);
+    const images = comparison.items.slice(0, 2);
+    return `<a class="comparison-feature reveal" href="./comparison.html?id=${encodeURIComponent(comparison.id)}">
+      <div class="comparison-feature-images">${images.map((item) => `<div data-media-frame>${resilientImage({ src: safeUrl(item.image), alt: localized(item.title) })}<span class="culture-pill culture-pill--${escapeHtml(item.culture)}">${item.culture === "west" ? (isEnglish ? "Medieval West" : "西方中世纪") : (isEnglish ? "Song China" : "宋代中国")}</span></div>`).join("")}</div>
+      <div class="comparison-feature-copy"><p class="eyebrow">${comparison.featured ? (isEnglish ? "FEATURED ESSAY" : "精选专题") : "CURATORIAL ESSAY"}</p><h3>${escapeHtml(title)}</h3><p>${escapeHtml(localized(comparison.deck))}</p><b>${isEnglish ? "Read the comparison" : "阅读完整对比"} →</b></div>
+    </a>`;
+  }).join("");
+  hydrateResilientImages(comparisonGrid);
+  observeReveals(comparisonGrid);
 }
 
 function showError(error) {

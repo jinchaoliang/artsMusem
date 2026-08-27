@@ -42,7 +42,7 @@ export function mountChrome(active = "") {
     footer.innerHTML = `
       <div><strong>${english ? "Song China & Medieval Europe" : "两宋与中世纪：跨时代文物数字博物馆"}</strong><p>${english ? "Art and life, 960-1279, viewed across one shared timeline." : "以公元 960-1279 年为共同坐标，观察艺术、技术与日常生活。"}</p></div>
       <div><strong>${english ? "About the records" : "资料说明"}</strong><p>${english ? "The museum presents 32 digital objects with images, collection records, and cross-cultural interpretation." : "本馆呈现 32 件数字藏品，并提供图像、馆藏资料与跨文化解读。"}</p></div>
-      <a href="./halls.html">${english ? "Continue" : "继续浏览"} <span aria-hidden="true">→</span></a>`;
+      <div class="footer-actions"><a href="./halls.html">${english ? "Continue" : "继续浏览"} <span aria-hidden="true">→</span></a><a class="footer-admin" href="./admin.html">${english ? "Manage content" : "内容管理"}</a></div>`;
   }
   document.querySelectorAll("[data-back]").forEach((button) => {
     button.addEventListener("click", () => {

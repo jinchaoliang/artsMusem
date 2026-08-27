@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>内容管理 | 宋 · 中世纪数字博物馆</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css?v=20260827" />
+</head>
+<body class="admin-page">
+  <header class="site-header" data-site-header></header>
+  <main>
+    <section class="admin-lead section section--compact">
+      <p class="eyebrow">MUSEUM STUDIO</p>
+      <h1>策展内容管理</h1>
+      <p>上传中英文图文对比专题。发布后会自动出现在所选展厅，无需修改代码。</p>
+    </section>
+    <section class="admin-login section section--compact" id="adminLogin">
+      <form id="loginForm" class="admin-login-form">
+        <label><span>管理密码</span><input id="adminPassword" type="password" autocomplete="current-password" required /></label>
+        <button class="button button--dark" type="submit">进入管理</button>
+      </form>
+      <p id="loginMessage" class="form-message" role="status"></p>
+    </section>
+    <section class="admin-workspace section" id="adminWorkspace" hidden>
+      <div class="admin-toolbar"><div><p class="eyebrow">COMPARISON EDITOR</p><h2 id="editorHeading">新增对比专题</h2></div><button class="button button--line" id="newComparison" type="button">新建专题</button></div>
+      <form id="comparisonForm" class="comparison-form">
+        <input id="comparisonId" type="hidden" />
+        <fieldset><legend>发布设置</legend><div class="form-grid form-grid--3"><label><span>展厅</span><select id="comparisonHall"><option value="objects">器具展厅 / Objects</option><option value="painting">书画展厅 / Painting</option><option value="architecture">建筑与造像 / Architecture</option><option value="daily">武备与市井 / Daily Life</option></select></label><label><span>状态</span><select id="comparisonStatus"><option value="published">立即发布</option><option value="draft">保存草稿</option></select></label><label class="check-field"><input id="comparisonFeatured" type="checkbox" /><span>设为精选专题</span></label></div></fieldset>
+        <fieldset><legend>专题标题</legend><div class="form-grid"><label><span>中文标题</span><input id="titleZh" required /></label><label><span>English title</span><input id="titleEn" required /></label><label><span>中文导语</span><textarea id="deckZh" rows="3" required></textarea></label><label><span>English introduction</span><textarea id="deckEn" rows="3" required></textarea></label><label><span>中文核心问题</span><input id="questionZh" required /></label><label><span>English question</span><input id="questionEn" required /></label></div></fieldset>
+        <fieldset><legend>作品 A · 中国</legend><div class="form-grid"><label><span>中文名称</span><input id="itemATitleZh" required /></label><label><span>English name</span><input id="itemATitleEn" required /></label><label><span>中文年代</span><input id="itemADateZh" required /></label><label><span>English date</span><input id="itemADateEn" required /></label><label class="form-span"><span>图片</span><input id="itemAImage" type="file" accept="image/jpeg,image/png,image/webp" /><small>JPG、PNG 或 WebP；上传前会自动压缩。</small><img id="itemAPreview" class="upload-preview" alt="作品 A 预览" hidden /></label><label class="form-span"><span>中文短评</span><textarea id="itemANoteZh" rows="3" required></textarea></label><label class="form-span"><span>English note</span><textarea id="itemANoteEn" rows="3" required></textarea></label><label><span>来源链接</span><input id="itemASourceUrl" type="url" placeholder="https://" /></label><label><span>来源名称</span><input id="itemASourceLabel" /></label></div></fieldset>
+        <fieldset><legend>作品 B · 西方</legend><div class="form-grid"><label><span>中文名称</span><input id="itemBTitleZh" required /></label><label><span>English name</span><input id="itemBTitleEn" required /></label><label><span>中文年代</span><input id="itemBDateZh" required /></label><label><span>English date</span><input id="itemBDateEn" required /></label><label class="form-span"><span>图片</span><input id="itemBImage" type="file" accept="image/jpeg,image/png,image/webp" /><small>JPG、PNG 或 WebP；上传前会自动压缩。</small><img id="itemBPreview" class="upload-preview" alt="作品 B 预览" hidden /></label><label class="form-span"><span>中文短评</span><textarea id="itemBNoteZh" rows="3" required></textarea></label><label class="form-span"><span>English note</span><textarea id="itemBNoteEn" rows="3" required></textarea></label><label><span>来源链接</span><input id="itemBSourceUrl" type="url" placeholder="https://" /></label><label><span>来源名称</span><input id="itemBSourceLabel" /></label></div></fieldset>
+        <fieldset><legend>对比正文</legend><div class="form-grid"><label><span>中文正文</span><textarea id="bodyZh" rows="12" required></textarea><small>段落之间空一行。</small></label><label><span>English body</span><textarea id="bodyEn" rows="12" required></textarea><small>Separate paragraphs with a blank line.</small></label><label><span>中文结论</span><textarea id="conclusionZh" rows="4" required></textarea></label><label><span>English conclusion</span><textarea id="conclusionEn" rows="4" required></textarea></label></div></fieldset>
+        <div class="form-actions"><button class="button button--dark" id="saveComparison" type="submit">保存专题</button><p id="formMessage" class="form-message" role="status"></p></div>
+      </form>
+      <section class="admin-library"><div class="admin-toolbar"><div><p class="eyebrow">PUBLISHED & DRAFTS</p><h2>已上传专题</h2></div></div><div id="adminComparisonList" class="admin-comparison-list"></div></section>
+    </section>
+  </main>
+  <footer class="site-footer" data-site-footer></footer>
+  <script type="module" src="./scripts/admin.js?v=20260827"></script>
+</body>
+</html>
