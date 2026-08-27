@@ -22,23 +22,25 @@ module.exports = async function handler(request, response) {
 };
 
 async function getComparisons(request, response) {
-  const configured = isConfigured();
   const includeDrafts = String(request.query?.includeDrafts || "") === "1";
   if (includeDrafts) requireAdmin(request);
-  if (!configured) {
-    if (includeDrafts) throw serviceError("内容管理尚未配置。请在 Vercel 设置 MUSEUM_ADMIN_PASSWORD 并创建 Blob 存储。", 503);
+  let comparisons;
+  try {
+    comparisons = await readLatestRecords();
+  } catch (error) {
+    if (includeDrafts) {
+      throw serviceError("Blob 存储尚未连接到当前项目，或连接环境与本次部署不一致。", 503);
+    }
     return response.status(200).json({ comparisons: [], configured: false });
   }
-  const comparisons = await readLatestRecords();
   return response.status(200).json({
     comparisons: includeDrafts ? comparisons : comparisons.filter((item) => item.status === "published"),
-    configured: true,
+    configured: Boolean(process.env.MUSEUM_ADMIN_PASSWORD),
   });
 }
 
 async function saveComparison(request, response) {
   requireAdmin(request);
-  requireStorage();
   const payload = parseBody(request.body);
   const comparison = normalizeComparison(payload);
   const previous = (await readLatestRecords()).find((item) => item.id === comparison.id);
@@ -58,7 +60,6 @@ async function saveComparison(request, response) {
 
 async function deleteComparison(request, response) {
   requireAdmin(request);
-  requireStorage();
   const id = cleanId(parseBody(request.body).id);
   if (!id) throw serviceError("缺少专题编号。", 400);
   const records = await readRecordBlobs();
@@ -165,11 +166,6 @@ function requireAdmin(request) {
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) throw serviceError("管理密码不正确。", 401);
 }
 
-function requireStorage() {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) throw serviceError("Vercel Blob 尚未连接到此项目。", 503);
-}
-
-function isConfigured() { return Boolean(process.env.MUSEUM_ADMIN_PASSWORD && process.env.BLOB_READ_WRITE_TOKEN); }
 function parseBody(body) { return typeof body === "string" ? JSON.parse(body) : body || {}; }
 function cleanId(value) { return String(value || "").toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(0, 80); }
 function cleanText(value, max) { return String(value || "").trim().slice(0, max); }

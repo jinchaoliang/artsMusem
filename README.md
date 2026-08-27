@@ -88,11 +88,11 @@ Functions。部署后，前端会通过同域 `/api/assistant` 调用豆包，AP
 
 要在 Vercel 上使用内容管理，还需要：
 
-1. 在项目 `Storage` 中创建一个 **Public Blob** 存储并连接到当前项目；Vercel 会自动添加 `BLOB_READ_WRITE_TOKEN`。
+1. 在项目 `Storage` 中创建一个 **Public Blob** 存储并连接到当前项目。新项目默认使用 Vercel OIDC；旧版连接可能显示 `BLOB_READ_WRITE_TOKEN`，两种方式均受支持。
 2. 在 `Settings` → `Environment Variables` 添加 `MUSEUM_ADMIN_PASSWORD`，使用单独的强密码，并勾选 Production 与 Preview。
 3. 重新部署后访问 `/admin.html`。图片和专题数据会写入 Blob，发布后所有访客都能看到。
 
-管理密码和 `BLOB_READ_WRITE_TOKEN` 都只能放在 Vercel 环境变量中，不要写入网页、Git 或聊天记录。
+管理密码以及旧版连接可能提供的 `BLOB_READ_WRITE_TOKEN` 都不要写入网页、Git 或聊天记录。
 
 本地使用 Vercel 开发环境时，可将新密钥放进不会提交的 `.env.local`，然后运行
 `vercel dev`。不要把真实密钥写进 `.env.example`、JavaScript 前端文件或 Git。
